@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Salary Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <form action="/predict" method="post">
+        <label for="skills">Number Of Skills : </label>
+        <input  type="text" id="skills" name="skills">
+
+        <label for="age">Age : </label>
+        <input  type="number" id="age" name="age">
+
+        <button type="submit">Predict</button>
+        <br>
+    </form>
+    {% if res %}
+        <p>{{res}}</p>
+    {% endif %}
+</body>
+</html>
