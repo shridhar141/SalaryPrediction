@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    <h1 id="heading">Shri Salary Prediction </h1>
     <form action="/predict" method="post">
         <label for="skills">Number Of Skills : </label>
         <input  type="text" id="skills" name="skills">
@@ -17,7 +18,10 @@
         <br>
     </form>
     {% if res %}
-        <p>{{res}}</p>
+    <div class="result-box">
+        <span>Predicted Salary</span>
+        <h2>{{ res }}</h2>
+    </div>
     {% endif %}
 </body>
 </html>

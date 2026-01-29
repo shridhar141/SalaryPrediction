@@ -19,8 +19,7 @@ model = KNeighborsRegressor(n_neighbors=3)
 model.fit(X, y)
 joblib.dump(model, 'model.pkl')
 
-res = model.predict([[9, 35]])
-print(res)
+
 
 @app.route('/')
 def home():

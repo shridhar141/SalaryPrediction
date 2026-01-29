@@ -1,62 +1,200 @@
-body {
-    font-family: Arial, sans-serif;
-    background: #f0f2f5;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-}
-
-form {
-    background: #fff;
-    padding: 30px 40px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    width: 300px;
-}
-
-h1 {
-    text-align: center;
-    margin-bottom: 20px;
-    color: #333;
-}
-
-label {
-    display: block;
-    margin-top: 15px;
-    font-weight: bold;
-    color: #555;
-}
-
-input[type="number"] {
-    width: 100%;
-    padding: 8px 10px;
-    margin-top: 5px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
+/* ---------------- GLOBAL RESET ---------------- */
+* {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
+/* ---------------- BODY LAYOUT ---------------- */
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;      /* 🔑 heading on top */
+    align-items: center;
+    justify-content: flex-start; /* 🔑 not center */
+
+    padding-top: 40px;
+
+    background: linear-gradient(135deg, #902fea, #34dacc);
+    background-size: 200% 200%;
+    animation: softBG 12s ease infinite;
+}
+
+/* Soft background animation */
+@keyframes softBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ---------------- HEADING (TOP, CALM & PREMIUM) ---------------- */
+#heading {
+    font-size: 44px;
+    font-weight: 900;
+    margin-bottom: 35px;
+
+    /* 🎨 calm professional gradient */
+    background: linear-gradient(135deg, #2b5876, #4e4376);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    letter-spacing: 1.4px;
+    text-align: center;
+
+    animation: headingFloat 3s ease-in-out infinite;
+    position: relative;
+}
+
+/* Elegant underline */
+#heading::after {
+    content: "";
+    width: 140px;
+    height: 4px;
+    background: linear-gradient(90deg, #2b5876, #4e4376);
+    display: block;
+    margin: 12px auto 0;
+    border-radius: 10px;
+    opacity: 0.8;
+}
+
+/* Floating heading */
+@keyframes headingFloat {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+
+/* ---------------- FORM (CENTER CARD) ---------------- */
+form {
+    width: 360px;
+    padding: 35px 40px;
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.18);
+
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Subtle lift */
+form:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 30px 55px rgba(0,0,0,0.25);
+}
+
+/* ---------------- LABELS ---------------- */
+label {
+    display: block;
+    margin-top: 18px;
+    font-weight: 600;
+    color: #444;
+}
+
+/* ---------------- INPUTS ---------------- */
+input {
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px 14px;
+
+    border-radius: 12px;
+    border: 1px solid #dcdcdc;
+    outline: none;
+
+    background: #f8f9fb;
+    font-size: 15px;
+
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    border-color: #4e4376;
+    box-shadow: 0 0 0 3px rgba(78,67,118,0.18);
+    background: #ffffff;
+}
+
+/* ---------------- BUTTON ---------------- */
 button {
     width: 100%;
-    padding: 10px;
-    margin-top: 20px;
+    margin-top: 28px;
+    padding: 13px;
+
+    border-radius: 14px;
     border: none;
-    border-radius: 8px;
-    background-color: #007bff;
+
+    background: linear-gradient(135deg, #2b5876, #4e4376);
     color: #fff;
-    font-weight: bold;
+
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
     cursor: pointer;
-    transition: background 0.3s ease;
+
+    box-shadow:
+        0 12px 25px rgba(78,67,118,0.45);
+
+    transition: all 0.35s ease;
 }
 
 button:hover {
-    background-color: #0056b3;
+    transform: translateY(-3px);
+    box-shadow:
+        0 20px 35px rgba(78,67,118,0.6);
 }
 
-p {
+/* ---------------- RESULT BOX (BOTTOM FLOATING) ---------------- */
+.result-box {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%) translateY(40px);
+
+    min-width: 320px;
+    padding: 18px 30px;
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,0.25);
+
     text-align: center;
-    margin-top: 20px;
-    font-size: 18px;
-    color: #333;
+
+    animation: slideUp 1s ease forwards;
+}
+
+.result-box span {
+    font-size: 13px;
+    color: #777;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.result-box h2 {
+    margin-top: 8px;
+    font-size: 32px;
+    font-weight: 900;
+
+    background: linear-gradient(135deg, #2b5876, #4e4376);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Result animation */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
 }
