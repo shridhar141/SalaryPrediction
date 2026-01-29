@@ -1,7 +1,8 @@
+import joblib
 from flask import Flask, render_template, url_for, request
 from sklearn.neighbors import KNeighborsRegressor
 import pandas as pd
-
+import os
 app = Flask(__name__)
 
 data = pd.DataFrame({
@@ -16,6 +17,7 @@ y = data['Salary']
 model = KNeighborsRegressor(n_neighbors=3)
 
 model.fit(X, y)
+joblib.dump(model, 'model.pkl')
 
 res = model.predict([[9, 35]])
 print(res)
@@ -36,5 +38,6 @@ def predict():
 
 	return render_template('index.html', res=res)
 
-if __name__ == '__main__':
-	app.run(debug=True)
+if __name__ == "__main__":
+	port = int(os.environ.get("PORT", 5000))
+	app.run(host="0.0.0.0", port=port)
